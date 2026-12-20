@@ -1,0 +1,68 @@
+/* Custom Global Styles (assets/css/style.css) */
+:root {
+    --primary-color: #4b0082; /* Deep Indigo/Violet */
+    --hover-color: #6f42c1;   /* Lighter Purple */
+}
+
+/* Ensure the sticky navbar doesn't cover content */
+body {
+    padding-top: 0; /* Bootstrap handles sticky placement, but this ensures no default gap */
+}
+
+/* Premium Navbar Styling */
+.shadow-sm-premium {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Softer shadow */
+}
+
+/* Navigation Link Customization and Animation */
+.nav-link-custom {
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent; /* Base for underline effect */
+    margin: 0 8px;
+}
+
+.nav-link-custom:hover {
+    color: var(--hover-color);
+    border-bottom: 3px solid var(--hover-color); /* Hover underline */
+    transform: translateY(-2px);
+}
+
+.nav-link-custom.active {
+    color: var(--primary-color) !important;
+    border-bottom: 3px solid var(--primary-color); /* Active underline */
+    font-weight: 600;
+}
+
+/* Button Customization */
+.btn-outline-danger {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Icon Animation (Used in logo/title) */
+.animate-pulse {
+    animation: pulse-float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Fade-in for Footer */
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.5s forwards; /* Delay the fade-in */
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

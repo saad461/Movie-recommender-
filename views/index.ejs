@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood-Based Movie Recommendation System</title>
+    <meta name="description" content="Detect your mood through Face, Text, or Voice and get real-time movie recommendations.">
+    <meta property="og:title" content="Mood-Based Movie Recommendation System">
+    <meta property="og:description" content="Detect your mood through Face, Text, or Voice and get real-time movie recommendations.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-section {
+            padding: 60px 20px;
+            max-width: 920px;
+            text-align: center;
+        }
+        .project-title {
+            font-weight: 700;
+            color: #4b0082;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+        }
+        .tagline {
+            color: #6c757d;
+            font-size: 1.35rem;
+            margin-bottom: 36px;
+        }
+        .icon-box {
+            font-size: 2.8rem;
+            color: #007bff;
+            margin: 0 12px;
+            padding: 18px;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+            cursor: default;
+        }
+        .icon-box:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.25);
+            color: #4b0082;
+        }
+        .icon-label {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #343a40;
+        }
+        .btn-ai-glow {
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 50px;
+            margin: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-guest {
+            background-color: #198754;
+            border-color: #198754;
+        }
+        .btn-guest:hover {
+            background-color: #146c43;
+            border-color: #146c43;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.45);
+        }
+        .btn-login {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-login:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.45);
+        }
+        .btn-register {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+        }
+        .btn-register:hover {
+            background-color: #5833a0;
+            border-color: #5833a0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(111, 66, 193, 0.45);
+        }
+        .quick-mood-btn {
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        .quick-mood-btn:hover {
+            transform: translateY(-2px);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="container hero-section">
+    <h1 class="project-title display-4 fade-in" style="animation-delay: 0.1s;">
+        Mood-Based Movie Recommendation System
+    </h1>
+    <p class="tagline lead fade-in" style="animation-delay: 0.25s;">
+        Detect your mood through Face, Text, or Voice and get instant movie recommendations — no signup required.
+    </p>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-4 col-sm-3 col-md-2 fade-in" style="animation-delay: 0.35s;">
+            <div class="icon-box">
+                <i class="bi bi-webcam-fill"></i>
+                <span class="icon-label">Face</span>
+            </div>
+        </div>
+        <div class="col-4 col-sm-3 col-md-2 fade-in" style="animation-delay: 0.45s;">
+            <div class="icon-box">
+                <i class="bi bi-chat-left-text-fill"></i>
+                <span class="icon-label">Text</span>
+            </div>
+        </div>
+        <div class="col-4 col-sm-3 col-md-2 fade-in" style="animation-delay: 0.55s;">
+            <div class="icon-box">
+                <i class="bi bi-mic-fill"></i>
+                <span class="icon-label">Voice</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="button-group d-flex flex-wrap justify-content-center mb-4 fade-in" style="animation-delay: 0.65s;">
+        <a href="/guest" class="btn btn-guest btn-ai-glow text-white btn-lg">
+            <i class="bi bi-play-circle-fill me-1"></i> Try Free as Guest
+        </a>
+        <a href="login.php" class="btn btn-login btn-ai-glow text-white">
+            <i class="bi bi-person-fill me-1"></i> Login
+        </a>
+        <a href="register.php" class="btn btn-register btn-ai-glow text-white">
+            <i class="bi bi-person-add me-1"></i> Register
+        </a>
+    </div>
+
+    <div class="mt-4 pt-3 border-top fade-in" style="animation-delay: 0.75s;">
+        <p class="small text-muted fw-semibold mb-2">Or jump straight in as Guest with your current mood:</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <% quickMoods.forEach(function(m) { %>
+                <a href="/guest?mood=<%= encodeURIComponent(m.name) %>" class="btn btn-outline-<%= m.color %> btn-sm quick-mood-btn">
+                    <i class="bi <%= m.icon %> me-1"></i><%= m.name %>
+                </a>
+            <% }); %>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="assets/css/history.css">
+
+<main class="container py-4 fade-in-section">
+    <section class="hero-section text-center mb-4 p-4 p-md-5 rounded-4 shadow-sm-premium">
+        <i class="bi bi-clock-history display-3 text-primary mb-2"></i>
+        <h1 class="display-5 fw-bolder text-dark mb-2">Mood History &amp; Insights</h1>
+        <p class="lead text-muted mb-0">
+            Track your detected moods and see patterns across your movie sessions.
+        </p>
+    </section>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <% if (insights && insights.total > 0) { %>
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-4">
+                            <div class="small text-muted">Total Mood Checks</div>
+                            <div class="display-6 fw-bold text-primary"><%= insights.total %></div>
+                            <div class="small text-muted mt-1">Top Mood: <strong class="text-dark"><%= insights.topMood %></strong></div>
+                            <div class="small text-muted mt-2">
+                                Face: <strong><%= insights.typeCounts.face %></strong> &middot;
+                                Text: <strong><%= insights.typeCounts.text %></strong> &middot;
+                                Voice: <strong><%= insights.typeCounts.voice %></strong> &middot;
+                                Quick: <strong><%= insights.typeCounts.quick %></strong>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <% insights.moodCounts.forEach(function(item) { %>
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span><%= item.mood %></span>
+                                        <span><%= item.count %> (<%= item.percent %>%)</span>
+                                    </div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: <%= item.percent %>%"></div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold section-heading mb-0">Your Records</h3>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-funnel"></i> Filter Type
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+                        <li><a class="dropdown-item filter-item active" href="#" data-filter="all">Show All</a></li>
+                        <li><a class="dropdown-item filter-item" href="#" data-filter="face">Face</a></li>
+                        <li><a class="dropdown-item filter-item" href="#" data-filter="text">Text</a></li>
+                        <li><a class="dropdown-item filter-item" href="#" data-filter="voice">Voice</a></li>
+                        <li><a class="dropdown-item filter-item" href="#" data-filter="quick">Quick Pick</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="historyContainer" class="row g-3">
+                <% if (!moodHistory || moodHistory.length === 0) { %>
+                    <div class="col-12">
+                        <div class="alert alert-light text-center py-5 border rounded-4 shadow-sm">
+                            <i class="bi bi-inbox-fill display-4 text-muted mb-3"></i>
+                            <h4 class="alert-heading">No Mood History Found</h4>
+                            <p class="mb-3">Start detecting your mood using Face, Text, Voice, or Quick Pick!</p>
+                            <a href="dashboard.php" class="btn btn-primary btn-sm">Go to Dashboard</a>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <% moodHistory.forEach(function(record) { %>
+                        <div class="col-12 history-item" data-type="<%= record.type.toLowerCase() %>">
+                            <div class="card history-card shadow-sm border-0 rounded-4 p-3 transition-hover">
+                                <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="mood-icon display-6 me-3">
+                                            <i class="bi <%= record.iconClass %>"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="fw-bold mb-0"><%= record.mood %></h5>
+                                            <small class="text-muted">Detected Mood</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <span class="badge <%= record.badgeClass %>"><%= record.typeLabel %></span>
+                                        <small class="d-block text-muted mt-1">Method</small>
+                                    </div>
+                                    <div class="text-md-end">
+                                        <p class="mb-0 fw-semibold"><%= record.dateLabel %></p>
+                                        <small class="text-muted"><%= record.timeLabel %></small>
+                                    </div>
+                                    <a href="/recommendation.php?mood=<%= encodeURIComponent(record.mood) %>" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-film me-1"></i> See Movies
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+<script src="assets/js/history.js"></script>

@@ -1,0 +1,102 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="assets/css/dashboard.css">
+
+<main class="container py-4 fade-in-section">
+    <section class="hero-section mb-4 p-4 p-md-5 rounded-4 shadow-sm-premium">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bolder text-primary mb-2">
+                    Welcome<%= isGuest ? ', Guest' : ' back, ' + userName %>!
+                </h1>
+                <p class="lead text-muted mb-3">
+                    Choose how you want to detect your mood — or tap a quick mood below for instant movie picks.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/surprise" class="btn btn-primary fw-semibold">
+                        <i class="bi bi-shuffle me-1"></i> Surprise Me Tonight
+                    </a>
+                    <a href="favorites.php" class="btn btn-outline-danger fw-semibold">
+                        <i class="bi bi-heart-fill me-1"></i> Favorites (<%= stats.favCount %>)
+                    </a>
+                    <a href="history.php" class="btn btn-outline-secondary fw-semibold">
+                        <i class="bi bi-clock-history me-1"></i> Scans (<%= stats.totalScans %>)
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-flex justify-content-end align-items-center gap-3">
+                <div class="text-end">
+                    <div class="small text-muted">Top Mood</div>
+                    <div class="h4 fw-bold text-dark mb-0"><%= stats.topMood %></div>
+                </div>
+                <i class="bi bi-magic display-1 text-secondary icon-float"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h5 class="fw-bold mb-0"><i class="bi bi-lightning-fill text-warning me-1"></i> Quick Mood Picker</h5>
+                <span class="small text-muted">1-tap movie recommendations</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <% quickMoods.forEach(function(m) { %>
+                    <a href="/recommendation.php?mood=<%= encodeURIComponent(m.name) %>" class="btn btn-outline-<%= m.color %> fw-semibold">
+                        <i class="bi <%= m.icon %> me-1"></i><%= m.name %>
+                        <span class="opacity-75 small ms-1">&middot; <%= m.genre %></span>
+                    </a>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="text-center fw-bold mb-4 section-heading">Select a Mood Detection Method</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <a href="mood_face.php" class="text-decoration-none">
+                    <div class="card feature-card h-100 shadow-hover border-0 rounded-4 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-webcam-fill display-4 text-info mb-3"></i>
+                            <h3 class="card-title fw-bold">Face Mood Detection</h3>
+                            <p class="card-text text-muted">
+                                Analyze your current facial expression using your webcam to match movies to your vibe.
+                            </p>
+                            <span class="btn btn-outline-info mt-2">Start Now <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="mood_text.php" class="text-decoration-none">
+                    <div class="card feature-card h-100 shadow-hover border-0 rounded-4 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-keyboard-fill display-4 text-warning mb-3"></i>
+                            <h3 class="card-title fw-bold">Text Mood Detection</h3>
+                            <p class="card-text text-muted">
+                                Type a few sentences about how you feel and let our engine analyze sentiment and tone.
+                            </p>
+                            <span class="btn btn-outline-warning mt-2">Start Now <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4 mx-auto">
+                <a href="mood_voice.php" class="text-decoration-none">
+                    <div class="card feature-card h-100 shadow-hover border-0 rounded-4 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-mic-fill display-4 text-success mb-3"></i>
+                            <h3 class="card-title fw-bold">Voice Mood Detection</h3>
+                            <p class="card-text text-muted">
+                                Record a short voice clip and combine speech transcript and energy analysis.
+                            </p>
+                            <span class="btn btn-outline-success mt-2">Start Now <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

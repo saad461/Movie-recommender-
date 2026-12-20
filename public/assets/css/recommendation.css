@@ -1,0 +1,94 @@
+/* Custom Styles for recommendation.php (assets/css/recommendation.css) */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo */
+    --secondary-bg: #f5f8fa;
+    --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* General Page Animation */
+.fade-in-section {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Hero Section Styling */
+.hero-section {
+    background: linear-gradient(135deg, #ffffff, var(--secondary-bg));
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-soft);
+}
+
+.mood-pill {
+    padding: 0.2rem 0.5rem;
+    border-radius: 50px;
+    background-color: rgba(25, 135, 84, 0.1); /* Light green tint */
+}
+
+
+/* Movie Card Styling */
+.movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    overflow: hidden;
+}
+
+/* Hover Lift Animation */
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Poster Aspect Ratio (Maintain consistent height) */
+.card-img-top-wrapper {
+    width: 100%;
+    /* Standard 2:3 aspect ratio for movie posters */
+    padding-top: 150%; 
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05);
+}
+
+/* Favorites Button States */
+.favorite-btn {
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-weight: 600;
+}
+
+.favorite-btn.added {
+    background-color: #dc3545; /* Red color for added state */
+    color: white;
+    border-color: #dc3545;
+}
+
+.favorite-btn.added:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+}
+
+/* Staggered animation based on index */
+.movie-card-col {
+    opacity: 1;
+}
+
+/* Toast notification styling */
+.toast {
+    box-shadow: var(--shadow-soft);
+}

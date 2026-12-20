@@ -1,0 +1,192 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="assets/css/recommendation.css">
+
+<main class="container py-4 fade-in-section">
+    <section class="hero-section text-center mb-4 p-4 p-md-5 rounded-4 shadow-sm-premium">
+        <i class="bi bi-film display-3 text-primary mb-2"></i>
+        <h1 class="display-5 fw-bolder text-dark mb-2">Recommended Movies</h1>
+        <p class="lead text-muted mb-2">
+            Mood: <span class="fw-bold text-success mood-pill"><%= lastDetectedMood %></span>
+            <span class="mx-2 text-secondary">&middot;</span>
+            Genre: <span class="fw-semibold text-primary"><%= genreLabel %></span>
+        </p>
+        <small class="text-secondary d-block mb-3">
+            Detected via <%= detectionMethod %><%= source === 'tmdb' ? ' · Live TMDB' : ' · Curated Catalog' %>
+        </small>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <% quickMoods.forEach(function(m) { %>
+                <a href="/recommendation.php?mood=<%= encodeURIComponent(m.name) %>"
+                   class="btn btn-sm <%= lastDetectedMood === m.name ? 'btn-' + m.color : 'btn-outline-' + m.color %> fw-semibold">
+                    <i class="bi <%= m.icon %> me-1"></i><%= m.name %>
+                </a>
+            <% }); %>
+            <a href="/surprise" class="btn btn-sm btn-dark fw-semibold">
+                <i class="bi bi-shuffle me-1"></i>Surprise Me
+            </a>
+        </div>
+    </section>
+
+    <% if (isSurprise && spotlightMovie) { %>
+        <section class="mb-4">
+            <div class="card border-0 shadow rounded-4 overflow-hidden bg-dark text-white">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-3 col-lg-2 text-center bg-black">
+                        <img src="<%= spotlightMovie.poster_path %>"
+                             alt="<%= spotlightMovie.title %>"
+                             class="img-fluid"
+                             style="max-height: 240px; object-fit: cover; width: 100%;"
+                             onerror="this.src='assets/img/no_poster.svg';">
+                    </div>
+                    <div class="col-md-9 col-lg-10 p-4">
+                        <div class="small text-warning fw-bold text-uppercase mb-1">
+                            <i class="bi bi-stars me-1"></i>Tonight's Surprise Pick
+                        </div>
+                        <h3 class="fw-bold mb-1"><%= spotlightMovie.title %>
+                            <% if (spotlightMovie.year) { %><span class="text-white-50 fs-5">(<%= spotlightMovie.year %>)</span><% } %>
+                        </h3>
+                        <p class="text-white-50 mb-3"><%= spotlightMovie.overview %></p>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <span class="fw-semibold text-warning"><i class="bi bi-star-fill me-1"></i><%= Number(spotlightMovie.vote_average).toFixed(1) %></span>
+                            <button class="btn btn-outline-light btn-sm favorite-btn-direct"
+                                    data-movie-id="<%= spotlightMovie.id %>"
+                                    data-movie-title="<%= spotlightMovie.title %>"
+                                    data-movie-poster="<%= spotlightMovie.poster_path %>"
+                                    data-movie-overview="<%= spotlightMovie.overview %>"
+                                    data-movie-year="<%= spotlightMovie.year || '' %>"
+                                    data-movie-rating="<%= Number(spotlightMovie.vote_average).toFixed(1) %>">
+                                <i class="bi bi-heart me-1"></i> Save Pick
+                            </button>
+                            <a href="/surprise" class="btn btn-warning btn-sm fw-semibold text-dark">
+                                <i class="bi bi-arrow-repeat me-1"></i> Pick Another
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <% } %>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <% if (apiError) { %>
+                <div class="alert alert-light text-center py-2 px-3 border rounded-3 shadow-sm small text-muted mb-4">
+                    <i class="bi bi-info-circle me-1 text-primary"></i> <%= apiError %>
+                </div>
+            <% } %>
+
+            <% if (!recommendedMovies || recommendedMovies.length === 0) { %>
+                <div class="alert alert-light text-center py-5 border rounded-4 shadow-sm">
+                    <i class="bi bi-search display-4 text-muted mb-3"></i>
+                    <h4 class="alert-heading">No Movies Found</h4>
+                    <p class="mb-0">We couldn't find movies for the genre associated with your mood.</p>
+                </div>
+            <% } else { %>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <h3 class="fw-bold section-heading mb-0">
+                        Top Picks for You (<span id="visibleCount"><%= recommendedMovies.length %></span>)
+                    </h3>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <div class="input-group input-group-sm" style="width: 220px;">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" id="movieSearchInput" class="form-control" placeholder="Filter movies...">
+                        </div>
+                        <select id="movieSortSelect" class="form-select form-select-sm" style="width: 150px;">
+                            <option value="default">Sort: Featured</option>
+                            <option value="rating">Top Rated</option>
+                            <option value="title">Title (A–Z)</option>
+                            <option value="year">Newest First</option>
+                        </select>
+                        <a href="/recommendation.php?mood=<%= encodeURIComponent(lastDetectedMood) %>&page=<%= page + 1 %>" class="btn btn-outline-primary btn-sm fw-semibold">
+                            <i class="bi bi-arrow-clockwise me-1"></i><%= source === 'tmdb' ? 'Next Page' : 'Shuffle' %>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="movieGrid" class="row g-4 movie-grid">
+                    <% recommendedMovies.forEach(function(movie) {
+                        var isFav = favoriteIds && favoriteIds.indexOf(movie.id) !== -1;
+                    %>
+                        <div class="col-6 col-md-4 col-lg-3 movie-card-col"
+                             data-movie-id="<%= movie.id %>"
+                             data-title="<%= movie.title.toLowerCase() %>"
+                             data-rating="<%= Number(movie.vote_average).toFixed(1) %>"
+                             data-year="<%= movie.year || '0' %>"
+                             data-overview="<%= movie.overview %>"
+                             data-genre="<%= movie.genre_label %>"
+                             data-poster="<%= movie.poster_path %>">
+                            <div class="card movie-card h-100 shadow-hover border-0 rounded-4 fade-in-delay">
+                                <div class="card-img-top-wrapper movie-details-trigger" style="cursor: pointer;" role="button" tabindex="0">
+                                    <img src="<%= movie.poster_path %>"
+                                         class="card-img-top movie-poster rounded-top-4"
+                                         alt="<%= movie.title %> Poster"
+                                         loading="lazy"
+                                         onerror="this.src='assets/img/no_poster.svg';">
+                                </div>
+                                <div class="card-body p-3 d-flex flex-column">
+                                    <h5 class="card-title fw-bold mb-1 text-truncate movie-details-trigger" style="cursor: pointer;" title="<%= movie.title %>">
+                                        <%= movie.title %>
+                                    </h5>
+                                    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+                                        <span>
+                                            <i class="bi bi-star-fill text-warning me-1"></i><%= Number(movie.vote_average).toFixed(1) %>
+                                        </span>
+                                        <span><%= movie.year || '' %></span>
+                                    </div>
+                                    <div class="mt-auto d-grid gap-2">
+                                        <button class="btn <%= isFav ? 'added' : 'btn-outline-danger' %> btn-sm favorite-btn"
+                                                data-movie-id="<%= movie.id %>"
+                                                data-movie-title="<%= movie.title %>"
+                                                data-movie-poster="<%= movie.poster_path %>"
+                                                data-movie-overview="<%= movie.overview %>"
+                                                data-movie-year="<%= movie.year || '' %>"
+                                                data-movie-rating="<%= Number(movie.vote_average).toFixed(1) %>">
+                                            <i class="bi <%= isFav ? 'bi-heart-fill' : 'bi-heart' %> me-1"></i> <%= isFav ? 'Favorited!' : 'Add to Favorites' %>
+                                        </button>
+                                        <button class="btn btn-light btn-sm text-secondary movie-details-trigger" type="button">
+                                            <i class="bi bi-info-circle me-1"></i> Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</main>
+
+<!-- Movie Details Modal -->
+<div class="modal fade" id="movieDetailModal" tabindex="-1" aria-labelledby="detailModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="detailModalTitle">Movie Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-4 align-items-start">
+                    <div class="col-sm-4 text-center">
+                        <img id="detailModalPoster" src="assets/img/no_poster.svg" alt="Poster" class="img-fluid rounded-3 shadow-sm">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="d-flex flex-wrap gap-3 align-items-center mb-3 small text-muted">
+                            <span class="fw-semibold text-warning"><i class="bi bi-star-fill me-1"></i><span id="detailModalRating">0.0</span></span>
+                            <span id="detailModalYear"></span>
+                            <span id="detailModalGenre" class="fw-semibold text-primary"></span>
+                        </div>
+                        <p id="detailModalOverview" class="text-secondary mb-4"></p>
+                        <button id="detailModalFavBtn" class="btn btn-outline-danger fw-semibold" type="button">
+                            <i class="bi bi-heart me-1"></i> Add to Favorites
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<%- include('partials/footer') %>
+<script src="assets/js/recommendation.js"></script>

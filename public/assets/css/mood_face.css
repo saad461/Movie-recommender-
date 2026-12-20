@@ -1,0 +1,87 @@
+/* Custom Styles for mood_face.php (assets/css/mood_face.css) */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo */
+    --secondary-bg: #f5f8fa;
+    --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --info-color: #0dcaf0;
+    --success-color: #198754;
+}
+
+/* General Page Setup */
+.fade-in-section {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Hero Section Styling */
+.hero-section {
+    background: linear-gradient(135deg, #ffffff, var(--secondary-bg));
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Webcam Card Styling */
+.webcam-card {
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.webcam-container {
+    width: 100%;
+    max-height: 400px;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+}
+
+/* Video element covers the container */
+#webcamPreview {
+    display: none; /* Initially hidden */
+    transform: scaleX(-1); /* Mirror the video for natural feel */
+    object-fit: cover;
+    min-height: 100%;
+}
+
+/* Placeholder/Instructions */
+.placeholder-content {
+    position: absolute;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* Result Card Styling */
+.result-card {
+    opacity: 0;
+    transform: translateY(20px);
+    border-left: 5px solid var(--success-color);
+}
+
+/* Animated Result Display */
+.animated-result #moodIcon {
+    font-size: 6rem;
+    animation: bounceIn 0.8s ease-out forwards;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Utility for disabling */
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

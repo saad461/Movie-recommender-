@@ -1,0 +1,95 @@
+/* Custom Styles for mood_voice.php (assets/css/mood_voice.css) */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo */
+    --secondary-bg: #f5f8fa;
+    --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --info-color: #0dcaf0;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+}
+
+/* General Page Animation */
+.fade-in-section {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Hero Section Styling */
+.hero-section {
+    background: linear-gradient(135deg, #ffffff, var(--secondary-bg));
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Recording Card */
+.recording-card {
+    box-shadow: var(--shadow-soft);
+}
+
+/* Microphone Icon Animation */
+.icon-pulse {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Animation for when recording is active */
+.icon-recording {
+    color: var(--danger-color) !important;
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(220, 53, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+/* Audio Visualizer (Minimalist) */
+.audio-visualizer {
+    width: 80%;
+    height: 30px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+/* Visualizer bars (controlled by JS) */
+.audio-visualizer > div {
+    width: 2px;
+    height: 5px;
+    background-color: var(--primary-color);
+    margin: 0 1px;
+    transform-origin: bottom;
+    transition: height 0.05s ease;
+}
+
+
+/* Result Card Styling */
+.result-card {
+    opacity: 0;
+    transform: translateY(20px);
+    border-left: 5px solid var(--success-color);
+}
+
+/* Animated Result Display */
+.animated-result #moodIcon {
+    font-size: 6rem;
+    animation: bounceIn 0.8s ease-out forwards;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}

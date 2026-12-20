@@ -1,0 +1,5 @@
+{
+  "name": "Mood-Based Movie Recommendation System",
+  "description": "Detect your mood through Face, Text, or Voice and get real-time movie recommendations.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

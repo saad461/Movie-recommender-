@@ -1,0 +1,115 @@
+/* Custom Premium CSS for Login Page */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo/Violet (AI/Tech Vibe) */
+    --secondary-color: #6f42c1; /* Lighter Purple */
+    --background-start: #f7f9fc;
+    --background-end: #e9ecf2;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    /* Subtle vertical gradient background for premium feel */
+    background: linear-gradient(180deg, var(--background-start) 0%, var(--background-end) 100%);
+    overflow: hidden; /* Hide potential scrollbar from centering */
+}
+
+/* Background Animation Placeholder (Optional: can be added with ::before/::after) */
+.main-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Login Card Styling */
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    border: none;
+    border-radius: 1.5rem; /* More rounded corners */
+    background: #ffffff;
+    opacity: 0; /* Start hidden for fade-in */
+    animation: fadeIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Smooth cubic-bezier timing */
+    transition: transform 0.3s ease;
+}
+
+/* Premium Shadow Effect */
+.shadow-premium {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.login-card:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* --- Input Field Styling --- */
+.input-group-custom .input-group-text {
+    background-color: var(--background-start);
+    border: 1px solid #ced4da;
+    border-right: none;
+    border-radius: 1rem 0 0 1rem;
+    color: var(--primary-color);
+}
+
+.input-group-custom .form-control {
+    border: 1px solid #ced4da;
+    border-left: none;
+    border-radius: 0 1rem 1rem 0;
+    transition: all 0.3s;
+}
+
+.input-group-custom .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(75, 0, 130, 0.25); /* Focus glow matching primary color */
+    border-color: var(--primary-color);
+}
+
+.toggle-password-btn {
+    border: 1px solid #ced4da;
+    border-left: none !important;
+    border-radius: 0 1rem 1rem 0 !important;
+    color: #6c757d;
+}
+
+/* --- Button Styling & Hover --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 50px; /* Pill button style */
+    font-weight: 600;
+}
+
+.login-btn-hover {
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(75, 0, 130, 0.3); /* Soft shadow for depth */
+}
+
+.login-btn-hover:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-3px); /* Pronounced lift on hover */
+    box-shadow: 0 8px 20px rgba(75, 0, 130, 0.5) !important; 
+}
+
+/* --- Animations --- */
+
+/* 1. Fade-in for Card */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Icon Pulse/Float Animation (for the robot icon) */
+.icon-pulse {
+    animation: iconFloat 3s ease-in-out infinite;
+    color: var(--primary-color) !important;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}

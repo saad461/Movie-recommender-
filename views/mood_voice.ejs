@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+<link rel="stylesheet" href="assets/css/mood_voice.css">
+
+<main class="container py-5 fade-in-section">
+    <section class="hero-section text-center mb-5 p-4 p-md-5 rounded-4 shadow-sm-premium">
+        <i class="bi bi-mic-fill display-3 text-info mb-3"></i>
+        <h1 class="display-5 fw-bolder text-dark mb-2">Voice Mood Detection</h1>
+        <p class="lead text-muted">
+            Record a short audio sample to analyze your emotional state through tone and pitch.
+        </p>
+    </section>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card recording-card shadow-lg border-0 rounded-4 mb-4 fade-in-delay">
+                <div class="card-body p-4 text-center">
+                    <i id="micIcon" class="bi bi-mic-fill display-1 text-primary mb-3 icon-pulse"></i>
+                    <h5 class="card-title fw-bold text-dark mb-3">Record Your Voice</h5>
+                    <p class="text-muted small">
+                        Click 'Start Recording', speak naturally for a few seconds, then click 'Stop Recording' before analysis.
+                    </p>
+                    <div id="recordingStatus" class="my-4 text-muted fw-bold">Ready to record.</div>
+                    <div id="audioVisualizer" class="audio-visualizer mx-auto mb-4"></div>
+                    <div class="row g-2 justify-content-center mb-3">
+                        <div class="col-6 col-md-auto">
+                            <button id="startRecordButton" class="btn btn-primary btn-lg w-100" type="button">
+                                <i class="bi bi-play-fill me-2"></i> Start Recording
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-auto">
+                            <button id="stopRecordButton" class="btn btn-danger btn-lg w-100" type="button" disabled>
+                                <i class="bi bi-stop-fill me-2"></i> Stop Recording
+                            </button>
+                        </div>
+                    </div>
+                    <div class="d-grid col-8 col-md-6 mx-auto">
+                        <button id="analyzeButton" class="btn btn-success btn-lg" type="button" disabled>
+                            <i class="bi bi-robot me-2"></i> Analyze Mood
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultCard" class="card result-card shadow-lg border-0 rounded-4 p-4 text-center mt-5 d-none">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">Voice Analysis Complete!</h5>
+                    <div class="animated-result my-3">
+                        <i id="moodIcon" class="display-1 mb-2"></i>
+                        <h2 id="detectedMoodText" class="display-4 fw-bolder text-dark"></h2>
+                    </div>
+                    <p class="text-muted">Your recorded voice has been analyzed and classified.</p>
+                    <a href="recommendation.php" class="btn btn-primary btn-lg mt-3">
+                        <i class="bi bi-film me-2"></i> Get Personalized Recommendations
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+<script src="assets/js/mood_voice.js"></script>

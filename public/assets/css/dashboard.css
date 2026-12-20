@@ -1,0 +1,93 @@
+/* Custom Dashboard Styles (assets/css/dashboard.css) */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo */
+    --secondary-bg: #f5f8fa;
+    --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Styles */
+body {
+    background-color: #ffffff;
+}
+
+/* --- Hero Section Styling --- */
+.hero-section {
+    background-color: var(--secondary-bg);
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-light);
+    opacity: 0; /* Hidden for fade-in */
+    animation: fadeIn 0.8s ease-out forwards;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Floating Icon Animation */
+.icon-float {
+    animation: floatAnim 4s ease-in-out infinite;
+    color: var(--primary-color) !important;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* --- Feature Card Styling --- */
+.feature-card {
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.feature-card .card-title {
+    color: var(--primary-color);
+}
+
+/* Premium Hover Effect */
+.feature-card:hover {
+    transform: translateY(-5px); /* Lift */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important; /* Stronger shadow on hover */
+    border-color: var(--primary-color);
+}
+
+/* Icon Color Overrides (matching Bootstrap utility colors) */
+.feature-card i.text-info { color: #0dcaf0 !important; }
+.feature-card i.text-warning { color: #ffc107 !important; }
+.feature-card i.text-success { color: #198754 !important; }
+
+/* Button Styles for Consistency */
+.feature-card .btn-outline-info:hover { background-color: #0dcaf0; color: white !important; }
+.feature-card .btn-outline-warning:hover { background-color: #ffc107; color: #212529 !important; }
+.feature-card .btn-outline-success:hover { background-color: #198754; color: white !important; }
+
+/* Section Heading Style */
+.section-heading {
+    color: #343a40;
+    position: relative;
+}
+
+/* General Fade-in for Main Content */
+.fade-in-section {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+    animation-delay: 0.2s; /* Delay after hero animation */
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .hero-section {
+        text-align: center;
+    }
+    .features-section .mx-auto {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}

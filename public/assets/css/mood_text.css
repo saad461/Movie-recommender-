@@ -1,0 +1,79 @@
+/* Custom Styles for mood_text.php (assets/css/mood_text.css) */
+
+:root {
+    --primary-color: #4b0082; /* Deep Indigo */
+    --secondary-bg: #f5f8fa;
+    --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --info-color: #0dcaf0;
+    --success-color: #198754;
+}
+
+/* General Page Animation */
+.fade-in-section {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Hero Section Styling */
+.hero-section {
+    background: linear-gradient(135deg, #ffffff, var(--secondary-bg));
+    border: 1px solid #e9ecef;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Text Input Card */
+.text-input-card {
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.text-input-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Textarea Styling */
+#userTextarea {
+    min-height: 150px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#userTextarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(75, 0, 130, 0.25); /* Primary color shadow */
+}
+
+/* Analyze Button Hover */
+.analyze-btn-hover {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.analyze-btn-hover:hover {
+    transform: scale(1.01);
+}
+
+/* Result Card Styling */
+.result-card {
+    opacity: 0;
+    transform: translateY(20px);
+    border-left: 5px solid var(--success-color);
+}
+
+/* Animated Result Display */
+.animated-result #moodIcon {
+    font-size: 6rem;
+    animation: bounceIn 0.8s ease-out forwards;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
